@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>अपना ढाबा – मेन्यू</title>
+<meta name="claude:search" content="Mobile QR menu for Apna Dhaba, a pure vegetarian dhaba. Browse dal, rice, sabzi, paneer, snacks and roti with half and full prices, add items to a cart and send the order on WhatsApp. Red and gold restaurant menu design.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;--red:#c8102e;--gold:#f5b942;--bg:#fff7ec;--card:#fff;--tx:#2b1a14;--mut:#7a6258;--ln:#f0dfc8;padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1210;--card:#2a1b18;--tx:#fbeee4;--mut:#c2a89a;--ln:#4a322c}}
+*{box-sizing:border-box}html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Noto Sans Devanagari",Arial,sans-serif;padding-bottom:calc(90px + env(safe-area-inset-bottom,0px))}
+header{background:var(--red);color:#fff;text-align:center;padding:16px 12px 12px}
+header h1{margin:0;font-size:28px;color:var(--gold)}
+header p{margin:4px 0 0;font-size:14px}
+.veg{display:inline-block;background:#fff;color:#0a7d2c;border-radius:10px;padding:2px 10px;font-weight:700;font-size:12px;margin-top:6px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:8px;overflow-x:auto;background:var(--bg);padding:10px 10px;border-bottom:1px solid var(--ln)}
+nav button{flex:none;border:1px solid var(--red);background:transparent;color:var(--red);border-radius:20px;padding:6px 14px;font-size:14px;font-weight:600}
+nav button.on{background:var(--red);color:#fff}
+h2{margin:18px 12px 6px;color:var(--red);font-size:20px}
+.item{background:var(--card);margin:6px 10px;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.name{font-weight:600;font-size:16px;margin-bottom:6px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 0}
+.row .lbl{color:var(--mut);font-size:14px}.row .pr{font-weight:700;font-size:16px;margin-left:6px;color:var(--tx)}
+.add{background:var(--red);color:#fff;border:0;border-radius:8px;padding:7px 18px;font-weight:700;font-size:14px}
+.qty{display:flex;align-items:center;gap:10px;border:1.5px solid var(--red);border-radius:8px;padding:2px 6px}
+.qty button{border:0;background:none;color:var(--red);font-size:20px;font-weight:700;width:26px;line-height:1}
+.qty span{min-width:16px;text-align:center;font-weight:700}
+#bar{position:fixed;left:0;right:0;bottom:0;background:var(--red);color:#fff;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));display:none;justify-content:space-between;align-items:center;z-index:9}
+#bar b{font-size:16px}#bar button{background:var(--gold);color:#3b1a00;border:0;border-radius:8px;padding:10px 16px;font-weight:700}
+#sheet{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;z-index:20;align-items:flex-end}
+#sheet.show{display:flex}
+.panel{background:var(--card);width:100%;max-height:88%;overflow:auto;border-radius:16px 16px 0 0;padding:16px 14px calc(16px + env(safe-area-inset-bottom,0px))}
+.panel h3{margin:0 0 8px;color:var(--red)}
+.ci{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--ln);gap:8px;font-size:15px}
+.ci small{color:var(--mut)}
+input{width:100%;margin-top:8px;padding:10px;border:1px solid var(--ln);border-radius:8px;font-size:15px;background:var(--bg);color:var(--tx)}
+.tot{display:flex;justify-content:space-between;font-weight:700;font-size:18px;margin:12px 0}
+#wa{display:block;text-align:center;background:#25d366;color:#fff;text-decoration:none;font-weight:700;padding:13px;border-radius:10px;font-size:16px}
+.close{float:right;background:none;border:0;font-size:24px;color:var(--mut)}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:20px 10px}
+</style>
+</head>
+<body>
+<header><h1>अपना ढाबा</h1><p>शुद्ध शाकाहारी भोजन</p><span class="veg">● 100% Pure Veg</span></header>
+<nav id="nav"></nav>
+<main id="menu"></main>
+<footer>चाय, कॉफी, आईसक्रीम, कोल्ड ड्रिंक • पार्सल सुविधा • फैमिली केबिन • पार्टी एवं मीटिंग हॉल<br>संपर्क: 9755457666</footer>
+<div id="bar"><b id="sum"></b><button id="open">ऑर्डर देखें ›</button></div>
+<div id="sheet"><div class="panel">
+<button class="close" id="close">×</button><h3>आपका ऑर्डर</h3>
+<div id="list"></div>
+<div class="tot"><span>कुल</span><span id="total"></span></div>
+<input id="cn" placeholder="आपका नाम (वैकल्पिक)"><input id="tb" placeholder="टेबल नंबर / पार्सल (वैकल्पिक)">
+<div style="height:12px"></div>
+<a id="wa" target="_blank" rel="noopener">WhatsApp पर ऑर्डर भेजें</a>
+</div></div>
+<script>
+const PHONE="919755457666";
+const M=[
+["दाल",[["दाल फ्राई",50,100],["दाल तड़का",60,120],["दाल बटर फ्राई",60,120],["दाल सादी",40,80],["दाल तड़का बटर",70,140]]],
+["राईस",[["सादा राईस",50,90],["जीरा राईस",60,100],["मसाला राईस",70,120],["वेज पुलाव",90,170],["ग्रेवी राईस",80,150],["खिचड़ी मसाला",75,140]]],
+["सब्जी",[["सीजनेबल वेज",60,120],["मिक्स वेज",0,150],["सेव टमाटर",75,140],["टमाटर मसाला",80,150],["चना मसाला",75,140],["मटर मसाला",75,140],["टमाटर चटनी",60,110],["आलू मटर",70,130],["आलू छोले",70,130]]],
+["पनीर स्पेशल",[["पनीर मसाला",120,230],["शाही पनीर",130,240],["काजू करी",150,260],["काजू पनीर",140,250],["छोले पनीर",90,160],["मटर पनीर",90,160],["टमाटर पनीर",100,200],["पनीर भुर्जी",120,200],["बटर पनीर मसाला",130,240]]],
+["स्नेक्स",[["चना रोस्ट",60,100],["फिंगर",50,90],["पनीर रोस्ट",70,120],["पापड रोस्ट",10],["पापड फ्राई",15],["पापड मसाला",25]]],
+["रोटी, पराठा",[["रोटी तंदूरी सादी",7],["रोटी तंदूरी बटर",10],["पराठा सादा",25],["आलू पराठा",50],["ओनियन पराठा",50],["पनीर पराठा",75],["लच्छा पराठा",50],["तंदूरी पराठा",50]]],
+["दही",[["दही",35,60],["रायता बूंदी",40,70]]],
+["सलाद",[["कचूमर सलाद",40,80],["ग्रीन सलाद",40,80]]]
+];
+const cart={};
+const $=id=>document.getElementById(id);
+function opts(it){ // [label, price]
+  if(it.length==2)return [["",it[1]]];
+  const o=[];if(it[1])o.push(["हाफ",it[1]]);o.push(["फुल",it[2]]);return o;
+}
+function render(){
+  let h="",n="";
+  M.forEach((c,ci)=>{
+    n+=`<button data-c="${ci}">${c[0]}</button>`;
+    h+=`<h2 id="c${ci}">${c[0]}</h2>`;
+    c[1].forEach((it,ii)=>{
+      h+=`<div class="item"><div class="name">${it[0]}</div>`;
+      opts(it).forEach(([l,p])=>{
+        const k=ci+"_"+ii+"_"+l,q=cart[k]?cart[k].q:0;
+        h+=`<div class="row"><span><span class="lbl">${l}</span><span class="pr">₹${p}</span></span>`+
+        (q?`<span class="qty"><button data-k="${k}" data-d="-1">−</button><span>${q}</span><button data-k="${k}" data-d="1">+</button></span>`
+          :`<button class="add" data-k="${k}" data-d="1">ADD</button>`)+`</div>`;
+      });
+      h+=`</div>`;
+    });
+  });
+  $("menu").innerHTML=h;
+  if(!$("nav").innerHTML)$("nav").innerHTML=n;
+  bar();
+}
+function info(k){const[c,i,l]=k.split("_");const it=M[c][1][i];const p=l==="हाफ"?it[1]:(l==="फुल"?it[2]:it[1]);return{name:it[0],l,p}}
+function chg(k,d){
+  const q=(cart[k]?cart[k].q:0)+d;
+  if(q<=0)delete cart[k];else cart[k]={q,...info(k)};
+  render();if($("sheet").classList.contains("show"))sheet();
+}
+function totals(){let q=0,t=0;Object.values(cart).forEach(x=>{q+=x.q;t+=x.q*x.p});return[q,t]}
+function bar(){const[q,t]=totals();$("bar").style.display=q?"flex":"none";$("sum").textContent=q+" आइटम • ₹"+t}
+function sheet(){
+  const[q,t]=totals();
+  if(!q){$("sheet").classList.remove("show");return}
+  $("list").innerHTML=Object.entries(cart).map(([k,x])=>`<div class="ci"><div>${x.name}<br><small>${x.l} • ₹${x.p}</small></div><span class="qty"><button data-k="${k}" data-d="-1">−</button><span>${x.q}</span><button data-k="${k}" data-d="1">+</button></span><b>₹${x.q*x.p}</b></div>`).join("");
+  $("total").textContent="₹"+t;link();
+}
+function link(){
+  const[q,t]=totals();
+  let m="*अपना ढाबा – नया ऑर्डर*\n\n";
+  Object.values(cart).forEach((x,i)=>{m+=`${i+1}. ${x.name}${x.l?" ("+x.l+")":""} × ${x.q} = ₹${x.q*x.p}\n`});
+  m+=`\n*कुल: ₹${t}*`;
+  const cn=$("cn").value.trim(),tb=$("tb").value.trim();
+  if(cn)m+=`\nनाम: ${cn}`;if(tb)m+=`\nटेबल/पार्सल: ${tb}`;
+  $("wa").href="https://wa.me/"+PHONE+"?text="+encodeURIComponent(m);
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.k)chg(b.dataset.k,+b.dataset.d);
+  else if(b.dataset.c!==undefined){document.getElementById("c"+b.dataset.c).scrollIntoView({behavior:"smooth"})}
+});
+$("open").onclick=()=>{sheet();$("sheet").classList.add("show")};
+$("close").onclick=()=>$("sheet").classList.remove("show");
+$("sheet").onclick=e=>{if(e.target.id==="sheet")$("sheet").classList.remove("show")};
+$("cn").oninput=$("tb").oninput=link;
+render();
+</script>
+</body>
+</html>
